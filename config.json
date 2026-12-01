@@ -1,0 +1,69 @@
+{
+  "username": "user2942837705293",
+  "port": 3456,
+  "adminKey": "prova",
+  "joinMode": "comment",
+  "maxDancers": 20,
+  "greenScreen": false,
+  "sounds": true,
+  "showStatus": true,
+  "keyifBarGoal": 300,
+  "retryMs": 15000,
+  "gifts": {
+    "joinHighlight": {
+      "names": ["Rose", "Gül", "Rosa", "Gul"],
+      "minCoins": 1,
+      "label": "Halaya katıl / vurgula"
+    },
+    "confetti": {
+      "names": ["Finger Heart", "Parmak Kalp", "Heart Me"],
+      "minCoins": 5,
+      "label": "Konfeti"
+    },
+    "halaybasi": {
+      "names": ["Perfume", "Parfüm", "Parfum"],
+      "minCoins": 10,
+      "label": "Halaybaşı (mendil)"
+    },
+    "zurnaci": {
+      "names": ["Ice Cream Cone", "Dondurma", "Ice Cream"],
+      "minCoins": 20,
+      "label": "Zurnacı"
+    },
+    "davulcu": {
+      "names": ["Doughnut", "Donut", "Çörek", "Corek"],
+      "minCoins": 30,
+      "label": "Davulcu"
+    },
+    "paraSac": {
+      "names": ["Money Gun", "Paper Crane", "Para Tabancası", "Cap", "Cowboy Hat"],
+      "minCoins": 99,
+      "label": "Para saç"
+    },
+    "takiTak": {
+      "names": ["Necklace", "Friendship Necklace", "Kolye", "Diamond Tree"],
+      "minCoins": 100,
+      "label": "Takı tak"
+    },
+    "havaiFisek": {
+      "names": ["Festival", "Fireworks", "Havai Fişek", "Confetti", "Hatsune Miku"],
+      "minCoins": 199,
+      "label": "Havai fişek"
+    },
+    "gelin": {
+      "names": ["Rose Gold", "Swan", "Love Boat", "Gelin"],
+      "minCoins": 499,
+      "label": "Gelin ol"
+    },
+    "damat": {
+      "names": ["Sports Car", "Damat", "Motorcycle"],
+      "minCoins": 499,
+      "label": "Damat ol"
+    },
+    "spotlight": {
+      "names": ["Lion", "Dragon", "Universe", "TikTok Universe", "Phoenix", "Lion Statue"],
+      "minCoins": 1000,
+      "label": "Işıklar sönsün, spot yansın"
+    }
+  }
+}

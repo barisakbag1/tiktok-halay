@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#140c28" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <title>Düğün Halayı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <div id="hud">
+      <header id="topbar">
+        <div id="title-block">
+          <h1 id="title">Düğün Halayı</h1>
+          <p id="subtitle">Yorum yaz, hediye gönder, halaya katıl</p>
+        </div>
+        <div id="keyif-wrap">
+          <span id="keyif-label">Keyif çubuğu</span>
+          <div id="keyif-bar"><div id="keyif-fill"></div></div>
+        </div>
+      </header>
+
+      <div id="status-banner" hidden>
+        <span id="status-dot"></span>
+        <span id="status-text">Bağlanıyor…</span>
+      </div>
+
+      <div id="announce" hidden></div>
+
+      <aside id="board">
+        <h2>Destekçiler</h2>
+        <ol id="board-list"></ol>
+      </aside>
+    </div>
+
+    <div id="connect-overlay">
+      <div class="connect-card">
+        <div class="spinner"></div>
+        <h2 id="connect-title">Bağlanıyor…</h2>
+        <p id="connect-msg">Sunucu uyanıyor, lütfen bekleyin. Ücretsiz sunucunun ilk açılışı 30–60 saniye sürebilir.</p>
+      </div>
+    </div>
+
+    <div id="controls" class="controls">
+      <button type="button" id="btn-full" title="Tam ekran">⛶ Tam ekran</button>
+      <button type="button" id="btn-sound" title="Ses">🔊 Ses</button>
+      <button type="button" id="btn-chroma" title="Yeşil fon">🟩 Fon</button>
+      <button type="button" id="btn-prova" title="Prova" hidden>🎛 Prova</button>
+    </div>
+
+    <div id="prova-drawer" hidden>
+      <div class="drawer-head">
+        <strong>Prova paneli</strong>
+        <button type="button" id="btn-close-prova">Kapat</button>
+      </div>
+      <div id="prova-buttons" class="drawer-grid"></div>
+    </div>
+  </div>
+  <script src="/js/audio.js"></script>
+  <script src="/js/game.js"></script>
+</body>
+</html>
