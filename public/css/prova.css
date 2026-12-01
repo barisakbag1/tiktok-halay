@@ -1,0 +1,76 @@
+:root {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --gold: #f0c36b;
+  --bg: #140c22;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: #fff6e4;
+  font-family: Nunito, "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+  padding: calc(16px + var(--safe-t)) 16px calc(24px + var(--safe-b));
+}
+
+main { max-width: 560px; margin: 0 auto; }
+
+h1 { margin: 0 0 8px; font-size: 28px; }
+h2 { margin: 22px 0 10px; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.lead { margin: 0 0 12px; color: #f0d9a8; line-height: 1.45; font-size: 14px; }
+
+#live-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+label { display: block; font-size: 13px; margin: 10px 0 6px; color: #f0d9a8; }
+
+input {
+  width: 100%;
+  border: 1px solid rgba(240,195,107,.35);
+  background: rgba(255,255,255,.06);
+  color: #fff6e4;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: 600 16px Nunito, system-ui, sans-serif;
+}
+
+button, .link {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(240,195,107,.35);
+  background: rgba(255,255,255,.08);
+  color: #fff6e4;
+  font: 800 14px Nunito, system-ui, sans-serif;
+  padding: 12px 14px;
+  border-radius: 12px;
+  min-height: 48px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button.primary { background: #8b1e3a; border-color: #f0c36b; }
+button.danger { background: #4a1520; }
+button:active, .link:active { transform: scale(.98); }
+
+.row { display: flex; gap: 8px; align-items: stretch; }
+.row input { flex: 1; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hint { color: #cbb89a; font-size: 13px; }
+code { color: var(--gold); }
+.log { min-height: 1.4em; color: #9fdfb3; font-size: 13px; }
+#gate { margin-top: 12px; }
+#btn-enter { width: 100%; margin-top: 12px; }

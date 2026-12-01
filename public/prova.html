@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1a1024" />
+  <title>Halay Prova Paneli</title>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/prova.css" />
+</head>
+<body>
+  <main id="app">
+    <header>
+      <h1>Prova paneli</h1>
+      <p class="lead">Yayına çıkmadan hediye ve yorumları telefonunuzdan deneyin. Oyun sayfasını başka bir sekmede veya cihazda açık tutun.</p>
+      <div id="live-status">Durum: bekleniyor</div>
+    </header>
+
+    <section id="gate">
+      <label for="key">Yönetici anahtarı (ADMIN_KEY)</label>
+      <input id="key" type="password" inputmode="text" autocomplete="off" placeholder="Anahtarı yazın" />
+      <button type="button" id="btn-enter" class="primary">Panele gir</button>
+      <p class="hint">Adresi <code>/prova?key=ANAHTAR</code> olarak açarsanız bu adım atlanır.</p>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="row">
+        <a id="open-game" class="link" href="/" target="_blank" rel="noopener">Oyunu aç</a>
+        <button type="button" id="btn-demo">Demo sahne</button>
+        <button type="button" id="btn-reset" class="danger">Sıfırla</button>
+      </div>
+
+      <h2>Yorum ve katılım</h2>
+      <label for="fake-name">Sahte izleyici adı</label>
+      <input id="fake-name" type="text" placeholder="Boş bırakırsanız rastgele seçilir" />
+      <label for="comment">Yorum</label>
+      <div class="row">
+        <input id="comment" type="text" value="Maşallah! 💃" />
+        <button type="button" id="btn-chat" class="primary">Yorum gönder</button>
+      </div>
+      <div class="grid">
+        <button type="button" data-ev='{"type":"join"}'>Halaya katıl</button>
+        <button type="button" data-ev='{"type":"like","count":40}'>Beğeni +40</button>
+        <button type="button" data-ev='{"type":"like","count":300}'>Keyif doldur</button>
+        <button type="button" data-ev='{"type":"follow"}'>Takip et</button>
+      </div>
+
+      <h2>Hediyeler</h2>
+      <div id="gift-grid" class="grid"></div>
+
+      <p id="log" class="log"></p>
+    </section>
+  </main>
+  <script src="/js/prova.js"></script>
+</body>
+</html>

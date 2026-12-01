@@ -1,0 +1,13 @@
+{
+  "name": "Düğün Halayı",
+  "short_name": "Halay",
+  "description": "TikTok canlı yayın halay / düğün etkileşim oyunu",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#140c28",
+  "theme_color": "#140c28",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

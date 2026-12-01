@@ -1,0 +1,19 @@
+{
+  "name": "tiktok-halay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TikTok LIVE Halay / Düğün etkileşim oyunu — telefon ekran paylaşımı ve OBS için",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.18.3"
+  }
+}
