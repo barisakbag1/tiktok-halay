@@ -63,7 +63,7 @@ Dosyayı kaydettiğinizde sunucu ayarı yeniden yüklemeyi dener; olmazsa sunucu
 - `PORT` — dinlenecek port (Render bunu kendisi verir)
 - `TIKTOK_USERNAME` — varsayılan yayıncı
 - `ADMIN_KEY` — prova koruması
-- `SIGN_API_KEY` — isteğe bağlı Euler Stream imza anahtarı
+- `SIGN_API_KEY` — Euler Stream imza anahtarı (https://www.eulerstream.com/register, ücretsiz). Bulut sunucularda gerekli.
 
 ## Sınırlamalar
 

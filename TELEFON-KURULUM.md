@@ -27,7 +27,11 @@ Render ücretsiz web servisi, bir süre işlem olmayınca uykuya dalar. Yayına 
 7. **Environment** (ortam değişkenleri) ekleyin:
    - `TIKTOK_USERNAME` = varsayılan olarak `user2942837705293`. Gerekirse kendi adınızı yazın; adresteki `?u=` bunu geçersiz kılar.
    - `ADMIN_KEY` = prova paneli için gizli bir anahtar (ör. uzun bir parola). Bunu kimseyle paylaşmayın.
-   - `SIGN_API_KEY` = isteğe bağlı. Bağlantı kotası dolarsa [Euler Stream](https://www.eulerstream.com/) anahtarı girebilirsiniz.
+   - `SIGN_API_KEY` = **gerekli.** Render gibi bulut sunuculardan TikTok'a anonim bağlantı engelleniyor. Ücretsiz anahtar alın:
+     1. https://www.eulerstream.com/register adresinden ücretsiz hesap açın.
+     2. Dashboard'da yeni bir API anahtarı oluşturun ve hemen kopyalayın (bir kez gösterilir).
+     3. Render → servis → **Environment** → `SIGN_API_KEY` değerine yapıştırın → **Save Changes**.
+   - Sunucunun durumu ve son hata mesajı `/health` adresinde görünür.
 8. **Deploy** deyin. Birkaç dakika içinde yeşil “Live” yazısını görün. Adres şöyle olur:  
    `https://tiktok-halay-xxxx.onrender.com`
 

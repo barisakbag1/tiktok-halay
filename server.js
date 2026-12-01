@@ -105,8 +105,13 @@ function avatarOf(user) {
 
 function userInfo(user, fallback = {}) {
   return {
-    uniqueId: user?.uniqueId || fallback.uniqueId || "misafir",
-    nickname: user?.nickname || user?.uniqueId || fallback.nickname || "Misafir",
+    uniqueId:
+      user?.uniqueId ||
+      user?.displayId ||
+      (user?.userId ? `id${user.userId}` : "") ||
+      fallback.uniqueId ||
+      "misafir",
+    nickname: user?.nickname || user?.uniqueId || user?.displayId || fallback.nickname || "Misafir",
     avatarUrl: avatarOf(user) || fallback.avatarUrl || "",
   };
 }
@@ -410,7 +415,9 @@ function applyGift(user, giftName, coins, { giftId } = {}) {
 function handleChat(user, comment) {
   const mode = config.joinMode || "comment";
   if (mode === "comment" || mode === "enter") {
-    upsertDancer(user, { comment, highlight: false });
+    const isNew = !findDancer(userInfo(user).uniqueId);
+    upsertDancer(user, { comment, highlight: isNew, highlightMs: 3000 });
+    if (isNew) announce(`${userInfo(user).nickname} halaya katıldı 💃`, "join", 2000);
   } else {
     const existing = findDancer(userInfo(user).uniqueId);
     if (existing) upsertDancer(user, { comment });
@@ -497,7 +504,7 @@ function attachTikTokListeners(connection) {
   });
 
   connection.on(ControlEvent.ERROR, (err) => {
-    const msg = err?.message || String(err);
+    const msg = describeTikTokError(err);
     console.error("[tiktok] hata:", msg);
   });
 
@@ -556,6 +563,56 @@ function attachTikTokListeners(connection) {
   });
 }
 
+/*
+ * tiktok-live-connector 2.5.0 hatası: isSecure() ters yazılmış, bu yüzden
+ * www.tiktok.com isteklerini https yerine http:// ile atıyor ve oda kimliği
+ * alınamıyor. HTTP istemcisinin getBaseUrl metodunu https'e zorluyoruz.
+ */
+let httpsPatched = false;
+function patchTikTokHttpClient(connection) {
+  if (httpsPatched) return;
+  try {
+    const proto = Object.getPrototypeOf(connection.webClient);
+    if (proto && typeof proto.getBaseUrl === "function") {
+      proto.getBaseUrl = function (host) {
+        if (String(host).includes("://")) return String(host).replace(/\/+$/, "");
+        const local = /^(localhost|127\.|\[::1\]|::1)/.test(String(host));
+        return `${local ? "http" : "https"}://${host}`;
+      };
+      httpsPatched = true;
+    }
+  } catch (err) {
+    console.warn("[tiktok] https yaması uygulanamadı:", err?.message || err);
+  }
+}
+
+function describeTikTokError(err) {
+  const parts = [];
+  const push = (e) => {
+    if (!e) return;
+    const m = e?.message || e?.info || String(e);
+    if (m && !parts.includes(m)) parts.push(m);
+  };
+  push(err);
+  push(err?.exception);
+  const subs = err?.config?.requestErrs || err?.exception?.config?.requestErrs || err?.requestErrs || [];
+  for (const sub of subs) push(sub);
+  return parts.join(" | ").slice(0, 1500);
+}
+
+function classifyTikTokError(err, msg) {
+  const name = err?.name || err?.constructor?.name || "";
+  if (name === "UserOfflineError" || /isn't online|not online|not live|LIVE_NOT_FOUND|user_not_found/i.test(msg)) {
+    return "offline";
+  }
+  if (/Anonymous access is not available|x-api-key|lack of permission|status 401|status 403|API key/i.test(msg)) {
+    return "needKey";
+  }
+  if (/Rate Limit|status 429|too many/i.test(msg)) return "rateLimit";
+  if (/Business plan|pricing/i.test(msg)) return "plan";
+  return "other";
+}
+
 async function connectLoop() {
   if (connectLoopRunning) return;
   connectLoopRunning = true;
@@ -570,9 +627,12 @@ async function connectLoop() {
     if (tiktok.status !== "live") {
       setTikTokStatus("connecting", `@${username} yayınına bağlanılıyor…`);
     }
-    const options = { enableExtendedGiftInfo: true };
+    // Not: enableExtendedGiftInfo Euler'in ücretli (Business) planını istiyor,
+    // bu yüzden kapalı. Hediye adı/değeri zaten giftDetails içinde geliyor.
+    const options = { enableExtendedGiftInfo: !!config.extendedGiftInfo };
     if (SIGN_API_KEY) options.signApiKey = SIGN_API_KEY;
     const connection = new TikTokLiveConnection(username, options);
+    patchTikTokHttpClient(connection);
     tiktok.connection = connection;
     attachTikTokListeners(connection);
     try {
@@ -584,17 +644,26 @@ async function connectLoop() {
         }
       }
     } catch (err) {
-      const msg = err?.message || String(err);
-      const offline =
-        /not live|offline|user_not_found|live.*ended|room.*not|room id/i.test(msg) ||
-        err?.name === "UserOfflineError" ||
-        err?.info === "LIVE_NOT_FOUND";
-      if (offline) {
+      const msg = describeTikTokError(err);
+      const kind = classifyTikTokError(err, msg);
+      tiktok.lastError = msg;
+      tiktok.lastErrorKind = kind;
+      tiktok.lastErrorAt = new Date().toISOString();
+      if (kind === "offline") {
         setTikTokStatus("offline", `@${username} şu an yayında değil, tekrar denenecek…`);
+      } else if (kind === "needKey") {
+        setTikTokStatus(
+          "error",
+          SIGN_API_KEY
+            ? "SIGN_API_KEY geçersiz görünüyor. Euler Stream anahtarını kontrol edin."
+            : "Bağlantı için ücretsiz Euler Stream anahtarı (SIGN_API_KEY) gerekli."
+        );
+      } else if (kind === "rateLimit") {
+        setTikTokStatus("error", "Bağlantı limiti doldu, biraz sonra tekrar denenecek…");
       } else {
         setTikTokStatus("error", "Bağlantı kurulamadı, tekrar denenecek…");
       }
-      console.warn("[tiktok] bağlanamadı:", msg);
+      console.warn(`[tiktok] bağlanamadı (${kind}):`, msg);
     } finally {
       if (tiktok.connection === connection) {
         await disconnectTikTok();
@@ -641,7 +710,12 @@ app.get("/health", (_req, res) => {
   res.json({
     ok: true,
     status: tiktok.status,
+    message: tiktok.message || null,
     username: tiktok.username || null,
+    signApiKey: SIGN_API_KEY ? "set" : "missing",
+    lastError: tiktok.lastError || null,
+    lastErrorKind: tiktok.lastErrorKind || null,
+    lastErrorAt: tiktok.lastErrorAt || null,
     clients: clients.size,
     uptime: process.uptime(),
   });
